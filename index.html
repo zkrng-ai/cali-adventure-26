@@ -28,7 +28,7 @@
       background-color: var(--bg-white);
       color: var(--ink-main);
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 72px;
+      padding-bottom: 88px;
     }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
@@ -42,8 +42,9 @@
       background: #111111;
       color: #ffffff;
       border: 1px solid #111111;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.78rem;
+      padding: 0.62rem 1rem;
+      min-height: 40px;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -57,8 +58,9 @@
       background: #ffffff;
       color: #111111;
       border: 1px solid #111111;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.78rem;
+      padding: 0.62rem 1rem;
+      min-height: 40px;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -72,8 +74,9 @@
       background: #f2f1ed;
       color: #111111;
       border: 1px solid #dcdad3;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.78rem;
+      padding: 0.62rem 1rem;
+      min-height: 40px;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -214,7 +217,27 @@
       <!-- Dark Editorial Hero -->
       <div class="bg-[#0a0a0a] text-white">
         <div class="max-w-5xl mx-auto px-4 pt-8 pb-10">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-editorial text-neutral-400 uppercase mb-5">
+          <!-- ONE-HANDED QUICK ACTION BAR (ON-THE-GO DAD MODE) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+            <button type="button" onclick="openTodayItinerary()" class="bg-white text-black px-3 py-2.5 text-left border border-white hover:bg-neutral-200 transition-colors cursor-pointer">
+              <span class="block text-[9px] font-bold tracking-editorial text-neutral-500 uppercase">QUICK JUMP</span>
+              <span id="quick-today-label" class="block text-xs font-extrabold mt-0.5 truncate">오늘 일정 바로가기 →</span>
+            </button>
+            <button type="button" onclick="openParkingModal()" class="bg-[#161616] text-white px-3 py-2.5 text-left border border-neutral-700 hover:border-white transition-colors cursor-pointer">
+              <span class="block text-[9px] font-bold tracking-editorial text-neutral-400 uppercase">PARKING PIN</span>
+              <span id="quick-parking-label" class="block text-xs font-extrabold mt-0.5 truncate">🅿️ 주차 위치 기록</span>
+            </button>
+            <button type="button" onclick="scrollToMissions()" class="bg-[#161616] text-white px-3 py-2.5 text-left border border-neutral-700 hover:border-white transition-colors cursor-pointer">
+              <span class="block text-[9px] font-bold tracking-editorial text-neutral-400 uppercase">KIDS MISSIONS</span>
+              <span id="quick-mission-label" class="block text-xs font-extrabold mt-0.5 truncate">🏆 스탬프 0 / 9</span>
+            </button>
+            <button type="button" onclick="openEnglishQuickJump()" class="bg-[#161616] text-white px-3 py-2.5 text-left border border-neutral-700 hover:border-white transition-colors cursor-pointer">
+              <span class="block text-[9px] font-bold tracking-editorial text-neutral-400 uppercase">SHOW CARD</span>
+              <span class="block text-xs font-extrabold mt-0.5 truncate">💬 큰 글씨 영어 카드</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-editorial text-neutral-400 uppercase mb-4">
             <span>03 GUESTS · DAD &amp; TWO BOYS (초6 · 초3)</span>
             <span>SOUTHERN CALIFORNIA, USA</span>
           </div>
@@ -281,7 +304,7 @@
                 </div>
                 <h3 class="text-base font-extrabold">페창가 리조트 (Pechanga Resort)</h3>
                 <p class="text-xs text-neutral-600 mt-1">45000 Pechanga Pkwy, Temecula, CA 92592</p>
-                <p class="text-xs text-neutral-700 mt-2 bg-[#f2f1ed] p-2">체크인 16:00 · 체크아웃 11:00 · 무료 셀프주차 (North/East Garage)</p>
+                <p class="text-xs text-neutral-700 mt-2 bg-[#f2f1ed] p-2">체크인 16:00 · 체크아웃 11:00 · 무료 셀프주차 · <strong>야외풀(The Cove) 동계 휴장</strong></p>
               </div>
               <div class="flex flex-wrap gap-2 mt-3">
                 <button type="button" onclick="copyText('45000 Pechanga Pkwy, Temecula, CA 92592', '페창가 리조트 주소')" class="btn-secondary text-xs">주소 복사</button>
@@ -315,7 +338,7 @@
                 </div>
                 <h3 class="text-base font-extrabold">더 갈랜드 (The Garland)</h3>
                 <p class="text-xs text-neutral-600 mt-1">4222 Vineland Ave, North Hollywood, CA 91602</p>
-                <p class="text-xs text-neutral-700 mt-2 bg-[#f2f1ed] p-2"><strong>유니버셜 무료 트롤리 셔틀</strong> 매시 정각 운행 (주차비 절약!)</p>
+                <p class="text-xs text-neutral-700 mt-2 bg-[#f2f1ed] p-2">체크인 15:00 · 체크아웃 12:00 · 셀프주차 $50/박 · <strong>유니버셜 무료 트롤리</strong></p>
               </div>
               <div class="flex flex-wrap gap-2 mt-3">
                 <button type="button" onclick="copyText('4222 Vineland Ave, North Hollywood, CA 91602', '더 갈랜드 주소')" class="btn-secondary text-xs">주소 복사</button>
@@ -393,7 +416,7 @@
       </div>
 
       <!-- KIDS MISSION STAMP BOARD (Interactive Fun for 6th & 3rd Graders!) -->
-      <div class="bg-white border-b border-[#e4e3de]">
+      <div id="missions-section" class="bg-white border-b border-[#e4e3de]">
         <div class="max-w-5xl mx-auto px-4 py-8">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111] pb-2 mb-4">
             <div>
@@ -573,7 +596,7 @@
                   <span class="badge-alert">월·화 휴무 주의</span>
                 </div>
                 <p class="text-xs text-neutral-600">24950 Madison Ave, Murrieta, CA 92562 · 페창가 리조트에서 차로 약 15분</p>
-                <p class="text-xs text-neutral-800 mt-1.5"><strong>운영시간</strong>: 수 14:00–20:00 / 목·일 12:00–20:00 / 금·토 12:00–21:00 (월·화 휴무)</p>
+                <p class="text-xs text-neutral-800 mt-1.5"><strong>운영시간</strong>: 수 14:00–20:00 / 목·일 12:00–20:00 / 금·토 12:00–21:00 (월·화 휴무) · <strong>요금: 20구 $2 / 60분 $30 (배트·헬멧 무료 대여)</strong></p>
                 <p class="text-xs text-neutral-700 mt-1">야구 배팅장뿐 아니라 고카트·미니골프·레이저태그·아케이드까지 한 번에! <strong>12/26(토) 저녁</strong>이나 <strong>12/27(일) 레고랜드 후</strong> 들르기 딱 좋습니다.</p>
                 <div class="flex flex-wrap gap-2 mt-2.5">
                   <button type="button" onclick="copyText('24950 Madison Ave, Murrieta, CA 92562', 'Mulligan 주소')" class="btn-secondary text-xs">주소 복사</button>
@@ -644,7 +667,7 @@
               <span class="badge-alert mb-2">사전 예약 필요</span>
               <ul class="space-y-2 text-neutral-800">
                 <li><strong>1. USS 미드웨이 박물관 (12/26)</strong><br/><span class="text-xs text-neutral-600">날짜 지정 티켓(Dated Ticketing) 방식 · 마지막 입장 16:00, 폐장 17:00</span></li>
-                <li><strong>2. K1 Speed Burbank (12/31 14:30)</strong><br/><span class="text-xs text-neutral-600">12/31 연말 특별 영업(10:00–19:00) · 주니어 카트 신장(48인치≒122cm 이상) 및 운동화 필수</span></li>
+                <li><strong>2. K1 Speed Burbank (960 Chestnut St)</strong><br/><span class="text-xs text-neutral-600">12/31 10:00–19:00 · 주니어(122cm↑)와 성인(147cm↑) <strong>동시 주행 불가(세션 분리)</strong> · 역주행 피하려면 12/29~30 저녁 또는 Torrance 지점 추천</span></li>
               </ul>
             </div>
           </div>
@@ -666,7 +689,7 @@
             </div>
             <div class="bg-[#f2f1ed] p-4 border border-[#dcdad3]">
               <p class="font-extrabold text-sm mb-1.5">렌터카 &amp; 주차 팁</p>
-              <p class="text-neutral-700 leading-relaxed">• 페창가 리조트: 무료 셀프주차<br/>• 그레이트 울프 롯지: $35/박 (체크인 시 주차권 제시)<br/>• 더 갈랜드 → 유니버셜: <strong>무료 트롤리</strong> 이용 시 테마파크 주차비($35+) 절약!<br/>• 차 안에 가방·쇼핑백 절대 노출 금지</p>
+              <p class="text-neutral-700 leading-relaxed">• 페창가 리조트: 무료 셀프주차 (야외풀 The Cove 동계 휴장)<br/>• 그레이트 울프 롯지: $35/박 (체크인 시 주차권 제시)<br/>• 더 갈랜드: <strong>셀프주차 $50+세금/박</strong> (+ LA 조례 수수료 $37.20/박) · 유니버셜은 <strong>무료 트롤리</strong> 이용!<br/>• Hertz LAX: 신규 통합센터(5251 W 98th St, 보라색 셔틀)</p>
             </div>
           </div>
         </div>
@@ -718,6 +741,21 @@
           <div id="english-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
+        <!-- 06 Dad's Booking Reference & Quick Memo -->
+        <div>
+          <div class="border-b-2 border-[#111111] pb-2 mb-4 flex items-center justify-between">
+            <h2 class="text-xs font-extrabold tracking-editorial uppercase">06 · 예약번호 &amp; 바우처 퀵 메모 (자동 저장)</h2>
+            <span class="text-xs text-neutral-500">이 기기 브라우저에 안전하게 저장됩니다</span>
+          </div>
+          <div class="bg-[#f2f1ed] border border-[#dcdad3] p-4">
+            <textarea id="booking-memo-input" rows="5" placeholder="예) 대한항공 예약번호: ABC123 / Hertz: 123456 / 페창가·울프롯지·갈랜드 예약번호 / SEAL·레고랜드·유니버셜·다저스 바우처 메모..." class="w-full bg-white border border-[#111111] p-3 text-xs sm:text-sm font-mono focus:outline-none"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+              <span id="memo-status" class="text-[11px] text-neutral-500">입력 시 자동 저장됨</span>
+              <button type="button" onclick="copyBookingMemo()" class="btn-primary text-xs">메모 전체 복사</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -725,31 +763,56 @@
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0a0a0a] text-white border-t border-neutral-800 grid grid-cols-6" aria-label="Mobile navigation">
-    <button type="button" data-tab="overview" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-white">
+    <button type="button" data-tab="overview" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-white flex flex-col items-center gap-1 text-white">
       <i data-lucide="compass" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">개요</span>
+      <span class="text-[10px] font-bold tracking-wider">개요</span>
     </button>
-    <button type="button" data-tab="itinerary" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-neutral-400">
+    <button type="button" data-tab="itinerary" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-transparent flex flex-col items-center gap-1 text-neutral-400">
       <i data-lucide="calendar-days" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">일정</span>
+      <span class="text-[10px] font-bold tracking-wider">일정</span>
     </button>
-    <button type="button" data-tab="map" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-neutral-400">
+    <button type="button" data-tab="map" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-transparent flex flex-col items-center gap-1 text-neutral-400">
       <i data-lucide="map-pin" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">지도</span>
+      <span class="text-[10px] font-bold tracking-wider">지도</span>
     </button>
-    <button type="button" data-tab="dining" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-neutral-400">
+    <button type="button" data-tab="dining" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-transparent flex flex-col items-center gap-1 text-neutral-400">
       <i data-lucide="utensils" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">맛집</span>
+      <span class="text-[10px] font-bold tracking-wider">맛집</span>
     </button>
-    <button type="button" data-tab="places" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-neutral-400">
+    <button type="button" data-tab="places" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-transparent flex flex-col items-center gap-1 text-neutral-400">
       <i data-lucide="sparkles" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">스페셜</span>
+      <span class="text-[10px] font-bold tracking-wider">스페셜</span>
     </button>
-    <button type="button" data-tab="essentials" class="mobile-tab-btn py-2.5 flex flex-col items-center gap-0.5 text-neutral-400">
+    <button type="button" data-tab="essentials" class="mobile-tab-btn pt-2.5 pb-3 border-t-2 border-transparent flex flex-col items-center gap-1 text-neutral-400">
       <i data-lucide="shield-check" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold tracking-wider">필수</span>
+      <span class="text-[10px] font-bold tracking-wider">필수</span>
     </button>
   </nav>
+
+  <!-- MODAL: PARKING SPOT QUICK SAVER -->
+  <div id="parking-modal" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] max-w-md w-full p-5">
+      <div class="flex items-center justify-between border-b-2 border-[#111111] pb-2.5 mb-4">
+        <div>
+          <span class="badge-solid">PARKING PIN</span>
+          <h3 class="text-base font-extrabold mt-1">내 렌터카 주차 위치 기록</h3>
+        </div>
+        <button type="button" onclick="closeParkingModal()" class="btn-secondary py-1 px-2.5 text-xs">닫기 ✕</button>
+      </div>
+      <p class="text-xs text-neutral-600 mb-3">대형 주차장(페창가·레고랜드·아울렛·시포트 빌리지)에서 층수/기둥번호를 3초 만에 적어두세요.</p>
+      <input id="parking-spot-input" type="text" placeholder="예: North Garage 3F · B4 기둥" class="w-full border-2 border-[#111111] px-3 py-2.5 text-sm font-bold focus:outline-none mb-2.5" />
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        <button type="button" onclick="fillParkingPreset('페창가 North Garage ')" class="btn-tertiary py-1 px-2 text-[11px]">페창가 North</button>
+        <button type="button" onclick="fillParkingPreset('레고랜드 구역 ')" class="btn-tertiary py-1 px-2 text-[11px]">레고랜드</button>
+        <button type="button" onclick="fillParkingPreset('울프롯지 주차타워 ')" class="btn-tertiary py-1 px-2 text-[11px]">울프롯지</button>
+        <button type="button" onclick="fillParkingPreset('시포트 빌리지 ')" class="btn-tertiary py-1 px-2 text-[11px]">시포트</button>
+      </div>
+      <div class="flex justify-between gap-2">
+        <button type="button" onclick="clearParkingSpot()" class="btn-secondary text-xs">초기화</button>
+        <button type="button" onclick="saveParkingSpot()" class="btn-primary text-xs">저장하기 ✓</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: BIG ENGLISH SHOW CARD -->
   <div id="english-modal" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4">
@@ -780,7 +843,7 @@
       <ol class="space-y-3 text-xs sm:text-sm text-neutral-800 mb-5">
         <li class="border-l-2 border-[#111111] pl-3">
           <strong>1. 앱 설치 &amp; 결제 등록 (한국에서 미리!)</strong><br/>
-          앱스토어/플레이스토어에서 <strong>Waymo</strong> 앱 설치 후 계정 생성 및 해외결제 카드(애플페이/구글페이 가능)를 미리 등록해두세요. 최대 4명까지 탑승 가능합니다.
+          앱스토어/플레이스토어에서 <strong>Waymo</strong> 앱 설치 후 카드 등록(최대 4인 탑승). <strong>2026년부터 앱과 차량 내부 스크린 모두 스마트폰 언어에 맞춰 한국어로 자동 표시</strong>되어 초보자도 아주 쉽습니다!
         </li>
         <li class="border-l-2 border-[#111111] pl-3">
           <strong>2. 목적지 입력 &amp; 호출 (Request Ride)</strong><br/>
@@ -891,9 +954,9 @@
             badgeType: 'solid',
             title: 'Hertz 렌터카 픽업 (LAX)',
             desc: '공항 셔틀로 Hertz 렌터카 센터 이동 후 차량 인수. 캘리포니아 7일 로드트립 시작!',
-            hours: 'LAX Hertz 24시간 운영 (차량 외관 사진·연료 옵션 확인)',
+            hours: 'LAX 통합 렌터카 센터(4층) 24시간 운영 · 도착층 밖 보라색 Rental Car Shuttle 탑승',
             tip: '아이들용 생수·간식 넣을 자리와 트렁크 캐리어 수납을 미리 확인하세요.',
-            address: '9000 Airport Blvd, Los Angeles, CA 90045',
+            address: '5251 W 98th St, Los Angeles, CA 90045',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hertz+Car+Rental+LAX'
           },
           {
@@ -941,25 +1004,25 @@
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=San+Diego+SEAL+Tours+Seaport+Village'
           },
           {
-            time: '13:30 — 15:30',
+            time: '13:15 — 16:00',
             badge: 'NEED BOOKING',
             badgeType: 'alert',
-            title: 'USS 미드웨이 항공모함 박물관',
-            desc: '실제 퇴역 항공모함 갑판 위 30여 대의 전투기·헬기와 함교·비행 시뮬레이터를 탐험하는 필수 코스.',
-            hours: '매일 10:00–17:00 (마지막 입장 16:00 · 한국어 오디오 가이드 무료 제공)',
-            tip: '날짜 지정 온라인 사전 예매가 필요합니다. 수륙양용버스 출발지에서 도보 이동 가능!',
+            title: '시포트 빌리지 퀵 런치 → USS 미드웨이 항공모함',
+            desc: 'SEAL 투어 하차 후 시포트 빌리지에서 30~40분 간단히 점심 식사 후, 14:00경 미드웨이 항공모함 탐험! (갑판 전투기·함교·비행 시뮬레이터)',
+            hours: '매일 10:00–17:00 (마지막 입장 16:00 · 한국어 오디오 가이드 무료)',
+            tip: '날짜 지정 온라인 사전 예매 필수. 점심 시간을 확보해야 아이들이 지치지 않습니다!',
             address: '910 N Harbor Dr, San Diego, CA 92101',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=USS+Midway+Museum+San+Diego'
           },
           {
-            time: '15:30 — 17:30',
+            time: '16:10 — 17:45',
             badge: 'WAYMO PICK',
             badgeType: 'solid',
             isWaymo: true,
             title: '웨이모 무인택시 체험 → 발보아 파크 (Balboa Park)',
             desc: '렌터카는 해안 주차장에 두고, Waymo 자율주행차로 발보아 파크(또는 HINAR 디저트 카페)까지 편도 10~15분 체험! 스페인풍 건축물과 야경 산책.',
             hours: '공원 상시 개방 (박물관류 10:00–17:00) · Waymo 샌디에이고 24시간 운행',
-            tip: '발보아 파크는 주말 주차가 매우 어렵습니다. 웨이모로 다녀오면 주차 스트레스 0 + 아이들 흥분도 100%!',
+            tip: '12월 일몰(16:45)에 맞춰 스페인풍 건축물 야경 산책 코스로 딱! 주차 전쟁 없이 웨이모(한국어 자동 지원)로 편하게 다녀오세요.',
             address: 'Balboa Park, San Diego, CA 92101',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=Balboa+Park+San+Diego'
           },
@@ -1080,7 +1143,7 @@
             badgeType: 'solid',
             title: '더 갈랜드 (The Garland) 체크인/짐 보관',
             desc: '레트로 캘리포니아 감성의 가족 친화 호텔! 야외 온수풀과 유니버셜 스튜디오 무료 트롤리 셔틀이 강점.',
-            hours: '짐 보관 상시 가능 · 무료 트롤리 08:00~22:00 매시 정각 출발',
+            hours: '체크인 15:00 / 체크아웃 12:00 · 셀프주차 $50+세금/박 · LA 조례 수수료 $37.20/박 · 무료 트롤리 매시 정각',
             tip: '객실 입실 전이라면 짐만 맡기고 바로 그리피스 천문대로 이동하세요.',
             address: '4222 Vineland Ave, North Hollywood, CA 91602',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=4222+Vineland+Ave+North+Hollywood+CA+91602'
@@ -1179,10 +1242,10 @@
             badge: 'NEED BOOKING · NYE',
             badgeType: 'alert',
             title: 'K1 Speed Burbank 실내 고카트 (+ BatCade 인접)',
-            desc: '아빠와 두 아들의 짜릿한 전동 고카트 레이싱 대결! 바로 인근 BatCade(12:00 오픈)에서 마지막 배팅도 가능.',
-            hours: '12/31(목) NYE 특별 영업 10:00–19:00 (사전 예약 권장 · 운동화 필수)',
-            tip: '16:00에는 공항 방면(맨하탄 비치)으로 출발해야 LA 퇴근/연말 정체를 피할 수 있습니다.',
-            address: 'Burbank, CA 91502 (K1 Speed Burbank)',
+            desc: '실내 전동 고카트 레이싱! ※중요: 주니어 카트(122cm↑)와 성인 카트(147cm↑)는 동시 주행 불가(세션 분리 진행)하므로 대기·브리핑 시간을 넉넉히 잡으세요.',
+            hours: '12/31(목) NYE 단축 10:00–19:00 · 첫 방문 연회비(Annual License) 필요 · 운동화 필수',
+            tip: '동선 꿀팁: 다저스→버뱅크는 북쪽 역주행입니다! 12/29~30 저녁(22시 마감)으로 앞당기거나, 12/31엔 공항 옆 K1 Speed Torrance(19038 S Vermont Ave)로 바꾸면 직진 동선 완성!',
+            address: '960 Chestnut St, Burbank, CA 91506',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=K1+Speed+Burbank'
           },
           {
@@ -1232,7 +1295,7 @@
 
     const DINING_LIST = [
       // TEMECULA (12/25-27)
-      { id: 'd1', date: '12/25(금) 대안', region: 'TEMECULA', cat: 'STEAK_BBQ', must: false, alert: '12/25 정상 영업 후보', name: 'Benihana / Black Bear Diner (테메큘라)', menu: '철판요리(테판야키) / 미국식 가족 다이닝', hours: '크리스마스 당일(12/25) 영업 (방문 전 시간 확인 권장)', addr: 'Temecula, CA (Promenade 인근)', note: 'Black Angus·Cheesecake Factory가 12/25 휴무라 크리스마스 저녁 대안으로 추천!', url: 'https://www.google.com/maps/search/?api=1&query=Benihana+Temecula+CA' },
+      { id: 'd1', date: '12/25(금) 대안', region: 'TEMECULA', cat: 'STEAK_BBQ', must: false, alert: '12/25 정상 영업 후보', name: 'Benihana / Black Bear Diner (테메큘라)', menu: '철판요리(테판야키) / 미국식 가족 다이닝', hours: '크리스마스 당일(12/25) 영업 (방문 전 시간 확인 권장)', addr: '26420 Ynez Rd, Temecula, CA 92591', note: 'Benihana Temecula 12/25 크리스마스 공식 영업 확인! (사전 예약 권장 · Black Angus/Cheesecake Factory는 12/25 휴무)', url: 'https://www.google.com/maps/search/?api=1&query=Benihana+Temecula+CA' },
       { id: 'd2', date: '12/26–27 추천', region: 'TEMECULA', cat: 'STEAK_BBQ', must: true, alert: '12/25 휴무', name: 'Black Angus Steakhouse ★', menu: '스테이크 · 립 · 가족 콤보', hours: '월~목 15:00–20:45 / 금 12:00–21:30 / 토 11:00–21:30 / 일 12:00–20:30', addr: '27735 Ynez Rd, Temecula, CA 92591', note: 'Promenade Temecula 인근. 12/25 휴무이므로 12/26~27 저녁 추천!', url: 'https://www.google.com/maps/search/?api=1&query=Black+Angus+Steakhouse+Temecula' },
       { id: 'd3', date: '12/26–27 추천', region: 'TEMECULA', cat: 'STEAK_BBQ', must: true, alert: '12/25 휴무', name: 'The Cheesecake Factory ★', menu: '파스타 · 버거 · 치즈케이크 (메뉴 다양)', hours: '월~목 11:30–22:00 / 금 11:30–23:00 / 토 11:00–23:00 / 일 10:00–22:00', addr: '40820 Winchester Rd, Temecula, CA 92591', note: '아이들과 편하게 고르기 좋은 패밀리 레스토랑. 12/25 휴무.', url: 'https://www.google.com/maps/search/?api=1&query=The+Cheesecake+Factory+Temecula' },
 
@@ -1300,7 +1363,10 @@
       checklist: {},
       mapFilter: 'ALL',
       diningRegion: 'ALL',
-      diningCat: 'ALL'
+      diningCat: 'ALL',
+      bookingMemo: '',
+      parkingSpot: '',
+      doneStops: {}
     };
 
     function loadState() {
@@ -1310,6 +1376,9 @@
         if (saved.selectedOutlet && OUTLETS[saved.selectedOutlet]) state.selectedOutlet = saved.selectedOutlet;
         if (saved.missions) state.missions = saved.missions;
         if (saved.checklist) state.checklist = saved.checklist;
+        if (typeof saved.bookingMemo === 'string') state.bookingMemo = saved.bookingMemo;
+        if (typeof saved.parkingSpot === 'string') state.parkingSpot = saved.parkingSpot;
+        if (saved.doneStops) state.doneStops = saved.doneStops;
       } catch (e) {}
     }
 
@@ -1319,7 +1388,10 @@
           fontSize: state.fontSize,
           selectedOutlet: state.selectedOutlet,
           missions: state.missions,
-          checklist: state.checklist
+          checklist: state.checklist,
+          bookingMemo: state.bookingMemo,
+          parkingSpot: state.parkingSpot,
+          doneStops: state.doneStops
         }));
       } catch (e) {}
     }
@@ -1502,7 +1574,9 @@
       document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tabId;
         btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-white', active);
         btn.classList.toggle('text-neutral-400', !active);
+        btn.classList.toggle('border-transparent', !active);
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1516,6 +1590,8 @@
       const grid = document.getElementById('mission-grid');
       const doneCount = MISSIONS.filter(m => state.missions[m.id]).length;
       document.getElementById('mission-counter').textContent = `${doneCount} / ${MISSIONS.length} CLEAR`;
+      const qm = document.getElementById('quick-mission-label');
+      if (qm) qm.textContent = `🏆 스탬프 ${doneCount} / ${MISSIONS.length}`;
       document.getElementById('mission-progress-bar').style.width = `${Math.round((doneCount / MISSIONS.length) * 100)}%`;
 
       grid.innerHTML = MISSIONS.map(m => {
@@ -1538,6 +1614,10 @@
       state.missions[id] = !wasDone;
       saveState();
       renderMissions();
+      updateParkingUI();
+      const td = detectTripDay();
+      const qtl = document.getElementById('quick-today-label');
+      if (qtl) qtl.textContent = `DAY 0${td} 일정 바로가기 →`;
       if (!wasDone) {
         showToast('미션 스탬프 획득!');
         if (typeof confetti === 'function') {
@@ -1613,14 +1693,20 @@
           `;
         }
 
+        const stopKey = `d${dayObj.day}_${idx}`;
+        const isDone = !!state.doneStops[stopKey];
         const badgeClass = item.badgeType === 'alert' ? 'badge-alert' : (item.badgeType === 'solid' ? 'badge-solid' : 'badge-soft');
         return `
-          <div class="border border-[#dcdad3] bg-white p-4 sm:p-5">
+          <div class="border ${isDone ? 'border-neutral-200 bg-neutral-50 opacity-70' : 'border-[#111111] bg-white'} p-4 sm:p-5 transition-opacity">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs sm:text-sm font-extrabold text-[#111111]">${item.time}</span>
-              <span class="${badgeClass}">${item.badge}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs sm:text-sm font-extrabold text-[#111111]">${item.time}</span>
+                <span class="${badgeClass}">${item.badge}</span>
+              </div>
+              <button type="button" onclick="toggleStopDone('${stopKey}')" class="px-2.5 py-1 text-[11px] font-bold border cursor-pointer ${isDone ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-neutral-600 border-[#dcdad3] hover:border-[#111111]'}">${isDone ? '✓ 완료됨' : '완료 체크'}</button>
             </div>
-            <h3 class="text-base sm:text-lg font-extrabold leading-snug">${title}</h3>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug ${isDone ? 'line-through text-neutral-500' : ''}">${title}</h3>
+            ${isDone ? '' : `
             <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">${desc}</p>
 
             <div class="mt-3 bg-[#f2f1ed] p-3 text-xs space-y-1">
@@ -1630,12 +1716,13 @@
             ${extraBlock}
 
             <div class="flex flex-wrap gap-2 mt-3.5">
-              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">지도 열기 ↗</a>
-              <button type="button" onclick="copyText('${address.replace(/'/g, "\\'")}', '주소')" class="btn-secondary">주소 복사</button>
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 sm:flex-none justify-center">지도 길찾기 ↗</a>
+              <button type="button" onclick="copyText('${address.replace(/'/g, "\'")}', '주소')" class="btn-secondary">주소 복사</button>
               ${item.isWaymo ? `<button type="button" onclick="openWaymoModal()" class="btn-tertiary">웨이모 탑승법</button>` : ''}
             </div>
+            `}
           </div>
-          ${idx < dayObj.items.length - 1 ? `<div class="h-5 border-l-2 border-dashed border-neutral-400 ml-6"></div>` : ''}
+          ${idx < dayObj.items.length - 1 ? `<div class="h-4 border-l-2 border-dashed border-neutral-400 ml-6"></div>` : ''}
         `;
       }).join('');
 
@@ -1921,10 +2008,93 @@
       modal.classList.remove('flex');
     }
 
+    function toggleStopDone(key) {
+      state.doneStops[key] = !state.doneStops[key];
+      saveState();
+      renderItinerary();
+      showToast(state.doneStops[key] ? '일정 완료! 다음 일정에 집중하세요.' : '완료 해제됨');
+    }
+
+    function detectTripDay() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+        const map = { '2026-12-25': 1, '2026-12-26': 2, '2026-12-27': 3, '2026-12-28': 4, '2026-12-29': 5, '2026-12-30': 6, '2026-12-31': 7 };
+        return map[parts] || 1;
+      } catch (e) { return 1; }
+    }
+
+    function openTodayItinerary() {
+      openDay(detectTripDay());
+    }
+
+    function scrollToMissions() {
+      switchTab('overview');
+      setTimeout(() => {
+        const el = document.getElementById('missions-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    function openEnglishQuickJump() {
+      switchTab('essentials');
+      setTimeout(() => {
+        const el = document.getElementById('english-cards-grid');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    function updateParkingUI() {
+      const lbl = document.getElementById('quick-parking-label');
+      if (lbl) lbl.textContent = state.parkingSpot ? `🅿️ ${state.parkingSpot}` : '🅿️ 주차 위치 기록';
+    }
+
+    function openParkingModal() {
+      const inp = document.getElementById('parking-spot-input');
+      if (inp) inp.value = state.parkingSpot || '';
+      const modal = document.getElementById('parking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeParkingModal() {
+      const modal = document.getElementById('parking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function fillParkingPreset(prefix) {
+      const inp = document.getElementById('parking-spot-input');
+      if (inp) { inp.value = prefix; inp.focus(); }
+    }
+
+    function saveParkingSpot() {
+      const inp = document.getElementById('parking-spot-input');
+      state.parkingSpot = (inp ? inp.value : '').trim();
+      saveState();
+      updateParkingUI();
+      closeParkingModal();
+      showToast(state.parkingSpot ? `주차 위치 저장: ${state.parkingSpot}` : '주차 위치가 비워졌습니다.');
+    }
+
+    function clearParkingSpot() {
+      state.parkingSpot = '';
+      saveState();
+      updateParkingUI();
+      closeParkingModal();
+      showToast('주차 위치 초기화 완료');
+    }
+
     function openWaymoModal() {
       const modal = document.getElementById('waymo-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function copyBookingMemo() {
+      const val = (document.getElementById('booking-memo-input') || {}).value || '';
+      if (!val.trim()) { showToast('저장된 메모가 없습니다.'); return; }
+      copyText(val, '예약번호 메모');
     }
 
     function closeWaymoModal() {
@@ -1954,6 +2124,16 @@
       renderOutlets();
       renderChecklist();
       renderEnglishCards();
+      const memoEl = document.getElementById('booking-memo-input');
+      if (memoEl) {
+        memoEl.value = state.bookingMemo || '';
+        memoEl.addEventListener('input', () => {
+          state.bookingMemo = memoEl.value;
+          saveState();
+          const st = document.getElementById('memo-status');
+          if (st) st.textContent = '자동 저장 완료 ✓';
+        });
+      }
 
       renderWeatherCards(DEFAULT_WEATHER, false);
       fetchCaliforniaWeather(false);
